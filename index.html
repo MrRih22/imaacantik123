@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Cintaku 🎂🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Petit+Formal+Script&family=Jost:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =============================================
+       ROMANTIC FLOWER WEBSITE — FULL STYLES
+       ============================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+
+      :root {
+        --rose: #e8698a;
+        --rose-light: #f4a7bb;
+        --rose-pale: #fce4ec;
+        --blush: #ffd6e0;
+        --cream: #fff8f3;
+        --gold: #f7c873;
+        --white: #ffffff;
+        --text-dark: #4a2535;
+        --text-mid: #7a4055;
+        --text-soft: #b07890;
+        --glass-bg: rgba(255, 255, 255, 0.18);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --shadow: rgba(220, 130, 160, 0.25);
+        --glow: rgba(248, 182, 210, 0.55);
+        --ff-display: "Cormorant Garamond", serif;
+        --ff-script: "Petit Formal Script", cursive;
+        --ff-body: "Jost", sans-serif;
+      }
+
+      /* GLOBAL BACKGROUND SYSTEM */
+      body {
+        background: #0e0208;
+        color: var(--text-dark);
+        font-family: var(--ff-body);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #global-bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: -10;
+        background: linear-gradient(
+          160deg,
+          #0e0208 0%,
+          #1a0510 15%,
+          #230818 30%,
+          #1a0510 45%,
+          #2a0c1c 60%,
+          #1a0510 75%,
+          #200714 90%,
+          #0e0208 100%
+        );
+        pointer-events: none;
+      }
+      #global-bg-layer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 50% 35% at 20% 20%,
+            rgba(140, 30, 70, 0.18) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 45% 30% at 80% 15%,
+            rgba(100, 20, 55, 0.14) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 55% 35% at 15% 80%,
+            rgba(120, 25, 60, 0.14) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 50% 35% at 85% 85%,
+            rgba(90, 15, 45, 0.16) 0%,
+            transparent 50%
+          );
+        animation: bg-breathe 12s ease-in-out infinite alternate;
+      }
+      @keyframes bg-breathe {
+        0% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .cinematic-vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        background: radial-gradient(
+          ellipse 100% 100% at 50% 50%,
+          transparent 45%,
+          rgba(6, 1, 6, 0.5) 100%
+        );
+      }
+      .hidden {
+        display: none !important;
+      }
+
+      /* ================= INTRO SCENE & 3D GIFT ================= */
+      #intro-scene {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          #1a0510 0%,
+          #3d0f25 40%,
+          #1e0815 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        transition: opacity 1.5s ease;
+      }
+      #gift-wrapper {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        perspective: 900px;
+      }
+      #gift-container {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        transform-style: preserve-3d;
+        transition: transform 0.3s ease;
+      }
+      #gift-container:hover {
+        transform: scale(1.05);
+      }
+
+      #gift-box {
+        width: 160px;
+        height: 160px;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: gift-float-3d 5s ease-in-out infinite;
+        filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.55))
+          drop-shadow(0 0 28px rgba(255, 120, 160, 0.45));
+      }
+      @keyframes gift-float-3d {
+        0%,
+        100% {
+          transform: translateY(0px) rotateX(4deg) rotateY(-3deg);
+        }
+        50% {
+          transform: translateY(-10px) rotateX(2deg) rotateY(3deg);
+        }
+      }
+
+      .gift-lid {
+        position: absolute;
+        top: 0;
+        left: -8px;
+        width: 176px;
+        height: 55px;
+        transform-style: preserve-3d;
+        background: linear-gradient(
+          165deg,
+          #f28aa8 0%,
+          #e8698a 25%,
+          #c0304a 65%,
+          #a02040 100%
+        );
+        border-radius: 8px 8px 0 0;
+        z-index: 2;
+        transform-origin: center top;
+        transition: transform 0.8s;
+      }
+      .gift-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 160px;
+        height: 115px;
+        background: linear-gradient(
+          165deg,
+          #e05678 0%,
+          #d44a6a 30%,
+          #b03050 70%,
+          #8a1a35 100%
+        );
+        border-radius: 0 0 12px 12px;
+      }
+
+      .ribbon-h {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 14px;
+        background: linear-gradient(90deg, #f7c873, #f4a840, #f7c873);
+        transform: translateY(-50%);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.5),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+      }
+      .ribbon-v {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 14px;
+        height: 100%;
+        background: linear-gradient(180deg, #f7c873, #f4a840, #f7c873);
+        transform: translateX(-50%);
+        box-shadow:
+          inset 2px 0 0 rgba(255, 255, 255, 0.4),
+          inset -2px 0 0 rgba(0, 0, 0, 0.15);
+      }
+      .bow-left,
+      .bow-right {
+        position: absolute;
+        width: 32px;
+        height: 22px;
+        background: linear-gradient(135deg, #ffe066, #b87800);
+        border-radius: 50%;
+        top: -18px;
+      }
+      .bow-left {
+        left: 45px;
+        transform: rotate(-20deg);
+      }
+      .bow-right {
+        right: 45px;
+        transform: rotate(20deg);
+      }
+      .bow-center {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        background: radial-gradient(circle, #ffe87a, #f0ab10);
+        border-radius: 50%;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+      }
+      .gift-hint {
+        color: rgba(255, 200, 220, 0.75);
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        animation: pulse-hint 2s infinite;
+      }
+      @keyframes pulse-hint {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ================= MAIN CONTENT ================= */
+      #main-site {
+        position: relative;
+        z-index: 10;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 2s ease;
+      }
+      #main-site.entering {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.05) !important;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 150, 180, 0.15);
+        border-radius: 24px;
+        box-shadow:
+          0 8px 40px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 200, 220, 0.08);
+      }
+
+      section {
+        padding: 100px 20px;
+        position: relative;
+        z-index: 15;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .section-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .section-eyebrow,
+      .hero-eyebrow {
+        font-family: var(--ff-script);
+        font-size: 1.3rem;
+        color: rgba(255, 160, 190, 0.9);
+        margin-bottom: 15px;
+      }
+      .section-title,
+      .hero-title {
+        font-family: var(--ff-display);
+        font-weight: 300;
+        color: rgba(255, 225, 235, 0.95);
+        line-height: 1.15;
+        margin-bottom: 40px;
+      }
+      .section-title em,
+      .hero-title em {
+        color: rgba(255, 150, 185, 0.9);
+        font-style: italic;
+      }
+      .hero-title {
+        font-size: clamp(3rem, 8vw, 5.5rem);
+      }
+      .section-title {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+      }
+
+      .hero-flowers svg {
+        width: 100px;
+        height: 100px;
+        animation: spin-slow 15s linear infinite;
+        filter: drop-shadow(0 0 15px rgba(255, 150, 180, 0.5));
+        margin-bottom: 40px;
+      }
+      @keyframes spin-slow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .scroll-btn {
+        color: rgba(180, 120, 150, 0.8);
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+        margin-top: 20px;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .scroll-arrow {
+        font-size: 1.5rem;
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+      }
+
+      .message-card {
+        max-width: 750px;
+        padding: 60px 40px;
+        margin: 0 auto;
+        color: rgba(200, 160, 175, 0.9);
+        line-height: 1.8;
+        font-weight: 300;
+      }
+
+      .reasons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      .reason-card {
+        padding: 40px 30px;
+        transition: transform 0.4s;
+      }
+      .reason-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 40px rgba(255, 150, 180, 0.2);
+      }
+      .reason-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        animation: float 4s ease-in-out infinite;
+        display: inline-block;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Garden */
+      .flower-garden {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 40px 0;
+      }
+      .garden-flower {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        cursor: pointer;
+      }
+      .gf-bloom {
+        font-size: 3.5rem;
+        animation: sway 3s ease-in-out infinite;
+        transition: transform 0.4s;
+      }
+      .gf-stem {
+        width: 4px;
+        height: 60px;
+        background: linear-gradient(180deg, #7ab648, #4a8c20);
+        border-radius: 2px;
+      }
+      .garden-flower:nth-child(even) .gf-stem {
+        height: 80px;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+      .garden-flower:hover .gf-bloom {
+        transform: scale(1.3);
+      }
+      .gf-tooltip {
+        position: absolute;
+        bottom: 120%;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        font-size: 0.85rem;
+        width: max-content;
+      }
+      .garden-flower:hover .gf-tooltip {
+        opacity: 1;
+        transform: translateY(-10px);
+      }
+
+      /* Gallery */
+      .git-text {
+        font-family: monospace;
+        font-size: 0.85em;
+        color: rgba(255, 150, 180, 0.6);
+        text-align: left;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-left: 3px solid var(--rose);
+        margin: 0 auto 40px;
+        max-width: 400px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .gallery-card {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.4s;
+      }
+      .gallery-card:hover {
+        transform: scale(1.03);
+      }
+      .gallery-img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: 0.5s;
+        display: block;
+      }
+      .gallery-card:hover .gallery-img {
+        filter: grayscale(0%);
+      }
+      .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 15px;
+        font-family: var(--ff-script);
+        font-size: 1.2rem;
+      }
+
+      /* Finale */
+      .heart-pulse {
+        font-size: 4rem;
+        animation: heartbeat 1.5s infinite;
+        display: inline-block;
+        margin: 30px 0;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        20% {
+          transform: scale(1.2);
+        }
+        40% {
+          transform: scale(1);
+        }
+        60% {
+          transform: scale(1.15);
+        }
+      }
+      footer {
+        text-align: center;
+        padding: 30px;
+        font-family: var(--ff-script);
+        color: rgba(255, 180, 200, 0.6);
+        border-top: 1px solid rgba(160, 50, 90, 0.15);
+        position: relative;
+        z-index: 20;
+      }
+
+      /* ================= MUSIC PLAYER ================= */
+      #music-player {
+        position: fixed;
+        left: 30px;
+        bottom: 30px;
+        width: 220px;
+        padding: 15px;
+        z-index: 1000;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 1.5s ease 1s;
+      }
+      #music-player.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      #music-player img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+      .player-controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .control-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .control-btn:hover {
+        color: var(--rose);
+        transform: scale(1.1);
+      }
+      .play-btn {
+        font-size: 1.8rem;
+      }
+
+      /* ================= JS ANIMATION CLASSES ================= */
+      /* Animasi Kotak saat ditekan */
+      @keyframes gift-shake {
+        0%,
+        100% {
+          transform: translateX(0) rotate(0);
+        }
+        25% {
+          transform: translateX(-5px) rotate(-5deg);
+        }
+        75% {
+          transform: translateX(5px) rotate(5deg);
+        }
+      }
+      @keyframes lid-fly-off {
+        0% {
+          transform: translateY(0) rotateX(0) rotateZ(0);
+        }
+        100% {
+          transform: translateY(-300px) rotateX(45deg) rotateZ(45deg);
+          opacity: 0;
+        }
+      }
+
+      /* Partikel Jatuh & Ledakan */
+      #falling-petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .petal {
+        position: fixed;
+        background: linear-gradient(135deg, #ffb6c1 0%, #e8a0c0 100%);
+        border-radius: 15px 0 15px 0;
+        opacity: 0.6;
+        pointer-events: none;
+        animation: fall linear infinite;
+        box-shadow: 0 0 10px rgba(255, 180, 200, 0.3);
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 0;
+        }
+        10%,
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .burst-petal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 12px;
+        height: 12px;
+        background: linear-gradient(135deg, #ffb6c1 0%, #e8a0c0 100%);
+        border-radius: 15px 0 15px 0;
+        pointer-events: none;
+        z-index: 10001;
+        animation: shoot 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+      @keyframes shoot {
+        0% {
+          transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+            scale(1.5) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .reveal-card {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.8s ease;
+      }
+      .reveal-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        .reasons-grid,
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        #music-player {
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          bottom: 20px;
+          flex-direction: row;
+          width: 90%;
+          max-width: 350px;
+          align-items: center;
+        }
+        #music-player img {
+          width: 60px;
+          margin-bottom: 0;
+          margin-right: 15px;
+        }
+        .player-controls {
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- GLOBAL BACKGROUND -->
+    <div id="global-bg-layer"></div>
+    <div class="cinematic-vignette"></div>
+
+    <!-- AUDIO SOURCE -->
+    <audio id="audio-source" loop>
+      <source
+        src="https://files.cvaultx.com/wp-content/uploads/music/2023/09/Nadin_Amizah_-_Semua_Aku_Dirayakan_CeeNaija.com_.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- INTRO SCENE (GIFT BOX) -->
+    <div id="intro-scene">
+      <div id="gift-wrapper">
+        <div id="gift-container" onclick="openGift()">
+          <div id="gift-box">
+            <div class="gift-lid" id="gift-lid">
+              <div class="ribbon-h"></div>
+              <div class="ribbon-v"></div>
+              <div class="bow-left"></div>
+              <div class="bow-right"></div>
+              <div class="bow-center"></div>
+            </div>
+            <div class="gift-body">
+              <div class="ribbon-h"></div>
+              <div class="ribbon-v"></div>
+            </div>
+          </div>
+          <p class="gift-hint" style="margin-top: 40px">
+            🎂 ketuk di mana saja untuk membuka kadomu ✨
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="falling-petals"></div>
+
+    <!-- MAIN WEBSITE CONTENT -->
+    <div id="main-site">
+      <section id="hero">
+        <div class="section-inner">
+          <p class="hero-eyebrow">mekar indah di hari ulang tahunmu</p>
+          <h1 class="hero-title">
+            Selamat Ulang Tahun,<br /><em style="color: var(--rose)"
+              >Semestaku</em
+            >
+          </h1>
+          <p style="color: rgba(200, 160, 175, 0.9); font-size: 1.1rem">
+            Hari ini seluruh semesta ikut merayakan hari di mana kamu hadir dan
+            mewarnai duniaku.
+          </p>
+          <div class="hero-flowers">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <g transform="origin: 50px 50px;">
+                <ellipse
+                  cx="50"
+                  cy="25"
+                  rx="12"
+                  ry="25"
+                  fill="rgba(255,182,193,0.8)"
+                />
+                <ellipse
+                  cx="50"
+                  cy="25"
+                  rx="12"
+                  ry="25"
+                  fill="rgba(255,182,193,0.8)"
+                  transform="rotate(72 50 50)"
+                />
+                <ellipse
+                  cx="50"
+                  cy="25"
+                  rx="12"
+                  ry="25"
+                  fill="rgba(255,182,193,0.8)"
+                  transform="rotate(144 50 50)"
+                />
+                <ellipse
+                  cx="50"
+                  cy="25"
+                  rx="12"
+                  ry="25"
+                  fill="rgba(255,182,193,0.8)"
+                  transform="rotate(216 50 50)"
+                />
+                <ellipse
+                  cx="50"
+                  cy="25"
+                  rx="12"
+                  ry="25"
+                  fill="rgba(255,182,193,0.8)"
+                  transform="rotate(288 50 50)"
+                />
+                <circle cx="50" cy="50" r="12" fill="#f7c873" />
+              </g>
+            </svg>
+          </div>
+          <a href="#message" class="scroll-btn">
+            <span>Buka kejutan ulang tahunmu</span>
+            <div class="scroll-arrow">↓</div>
+          </a>
+        </div>
+      </section>
+
+      <section id="message">
+        <div class="section-inner">
+          <div class="message-card glass reveal-card">
+            <p class="section-eyebrow">dari lubuk hatiku yang paling dalam</p>
+            <h2 class="section-title">
+              Hari ini adalah hari<br /><em>di mana dunia menjadi</em><br />jauh
+              lebih indah.
+            </h2>
+            <p>
+              Hari di mana kamu lahir adalah hal terindah yang pernah terjadi di
+              dunia ini — dan di hidupku. Setiap hari yang kuhabiskan bersamamu
+              adalah anugerah yang tak ternilai. Kamu menyulap hari-hari biasa
+              menjadi penuh keajaiban, dan hari-hari indah menjadi seperti
+              mimpi.
+            </p>
+            <p style="margin-top: 20px">
+              Bunga-bunga ini hanyalah sebagian kecil dari besarnya cintaku
+              padamu. Tak ada buket yang cukup besar, tak ada lagu yang cukup
+              manis, dan tak ada puisi yang cukup panjang untuk mengungkapkannya
+              — tapi ketahuilah, seluruh hatiku adalah milikmu. Selamat ulang
+              tahun, Calon Istriku. 🎂
+            </p>
+            <div
+              style="
+                font-family: var(--ff-script);
+                font-size: 1.4rem;
+                color: var(--rose);
+                margin-top: 30px;
+              "
+            >
+              — Milikmu, kini dan selamanya 🌹
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reasons">
+        <div class="section-inner">
+          <p class="section-eyebrow">ribuan doa di hari ulang tahunmu</p>
+          <h2 class="section-title">Hal-Hal yang Paling Aku Cintai Darimu</h2>
+          <div class="reasons-grid">
+            <div class="reason-card glass reveal-card">
+              <div class="reason-icon">😊</div>
+              <h3
+                style="
+                  color: var(--rose);
+                  margin-bottom: 10px;
+                  font-family: var(--ff-display);
+                  font-size: 1.5rem;
+                "
+              >
+                Senyummu
+              </h3>
+              <p>
+                Yang membuatku jatuh cinta di hari pertama — dan terus membuatku
+                jatuh hati setiap harinya.
+              </p>
+            </div>
+            <div
+              class="reason-card glass reveal-card"
+              style="transition-delay: 0.1s"
+            >
+              <div class="reason-icon">💫</div>
+              <h3
+                style="
+                  color: var(--rose);
+                  margin-bottom: 10px;
+                  font-family: var(--ff-display);
+                  font-size: 1.5rem;
+                "
+              >
+                Jiwamu
+              </h3>
+              <p>
+                Begitu langka, bercahaya, dan lebih berharga dari apa pun di
+                dunia ini.
+              </p>
+            </div>
+            <div
+              class="reason-card glass reveal-card"
+              style="transition-delay: 0.2s"
+            >
+              <div class="reason-icon">🌸</div>
+              <h3
+                style="
+                  color: var(--rose);
+                  margin-bottom: 10px;
+                  font-family: var(--ff-display);
+                  font-size: 1.5rem;
+                "
+              >
+                Kebaikan Hatimu
+              </h3>
+              <p>
+                Caramu menyayangi dan peduli membuat dunia ini terasa lebih
+                hangat dan damai.
+              </p>
+            </div>
+            <div
+              class="reason-card glass reveal-card"
+              style="transition-delay: 0.3s"
+            >
+              <div class="reason-icon">✨</div>
+              <h3
+                style="
+                  color: var(--rose);
+                  margin-bottom: 10px;
+                  font-family: var(--ff-display);
+                  font-size: 1.5rem;
+                "
+              >
+                Tawamu
+              </h3>
+              <p>
+                Suara favoritku di seluruh semesta. Semoga hari ini dipenuhi
+                dengan banyak kebahagiaan.
+              </p>
+            </div>
+            <div
+              class="reason-card glass reveal-card"
+              style="transition-delay: 0.4s"
+            >
+              <div class="reason-icon">🌺</div>
+              <h3
+                style="
+                  color: var(--rose);
+                  margin-bottom: 10px;
+                  font-family: var(--ff-display);
+                  font-size: 1.5rem;
+                "
+              >
+                Ketangguhanmu
+              </h3>
+              <p>
+                Kamu telah melewati badai kehidupan dengan begitu anggun dan
+                penuh keberanian.
+              </p>
+            </div>
+            <div
+              class="reason-card glass reveal-card"
+              style="transition-delay: 0.5s"
+            >
+              <div class="reason-icon">💖</div>
+              <h3
+                style="
+                  color: var(--rose);
+                  margin-bottom: 10px;
+                  font-family: var(--ff-display);
+                  font-size: 1.5rem;
+                "
+              >
+                Dirimu Apa Adanya
+              </h3>
+              <p>
+                Setiap versi dirimu, di setiap pertambahan usiamu — kamu adalah
+                segalanya bagiku.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="garden">
+        <div class="section-inner">
+          <p class="section-eyebrow">taman ulang tahunmu</p>
+          <h2 class="section-title">
+            Taman yang Mekar<br /><em>Hanya Untukmu</em>
+          </h2>
+          <div class="flower-garden reveal-card">
+            <div class="garden-flower">
+              <div class="gf-bloom">🌹</div>
+              <div class="gf-stem"></div>
+              <div class="gf-tooltip">
+                <strong>Mawar</strong><br /><span
+                  >Semoga cinta selalu mengelilingimu</span
+                >
+              </div>
+            </div>
+            <div class="garden-flower">
+              <div class="gf-bloom">🌸</div>
+              <div class="gf-stem"></div>
+              <div class="gf-tooltip">
+                <strong>Bunga Sakura</strong><br /><span
+                  >Semoga harimu seindah bunga ini</span
+                >
+              </div>
+            </div>
+            <div class="garden-flower">
+              <div class="gf-bloom">🌺</div>
+              <div class="gf-stem"></div>
+              <div class="gf-tooltip">
+                <strong>Kembang Sepatu</strong><br /><span
+                  >Semoga semangat selalu menyertaimu</span
+                >
+              </div>
+            </div>
+            <div class="garden-flower">
+              <div class="gf-bloom">🌼</div>
+              <div class="gf-stem"></div>
+              <div class="gf-tooltip">
+                <strong>Bunga Aster</strong><br /><span
+                  >Semoga kebahagiaan selalu mengikutimu</span
+                >
+              </div>
+            </div>
+            <div class="garden-flower">
+              <div class="gf-bloom">🌻</div>
+              <div class="gf-stem"></div>
+              <div class="gf-tooltip">
+                <strong>Bunga Matahari</strong><br /><span
+                  >Semoga kamu selalu bersinar terang</span
+                >
+              </div>
+            </div>
+          </div>
+          <p
+            style="
+              color: rgba(180, 130, 155, 0.7);
+              font-family: var(--ff-script);
+              margin-top: 20px;
+            "
+          >
+            🎂 sentuh setiap bunganya — ada doa ulang tahun yang tersembunyi di
+            dalamnya ✨
+          </p>
+        </div>
+      </section>
+
+      <section id="memories">
+        <div class="section-inner">
+          <div class="git-text reveal-card">
+            &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD<br />terekam dalam waktu<br />=======<br />merayakan
+            kehadiranmu<br />&gt;&gt;&gt;&gt;&gt;&gt;&gt; update
+          </div>
+          <h2 class="section-title reveal-card">
+            Potret Cantikmu<br /><em>yang Paling Kusuka</em>
+          </h2>
+          <div class="gallery-grid">
+            <!-- Ganti link gambar dengan milikmu sendiri -->
+            <div class="gallery-card glass reveal-card">
+              <img
+                src="https://i.ibb.co.com/Q7PTK2SN/27f8cbac-c748-4546-ad44-75d8f42c4445.jpg"
+                class="gallery-img"
+                alt="kamu"
+              />
+              <div class="gallery-caption">kamu</div>
+            </div>
+            <div
+              class="gallery-card glass reveal-card"
+              style="transition-delay: 0.2s"
+            >
+              <img
+                src="https://i.ibb.co.com/5W1W7NFS/b7d8a4ce-b72e-4c1f-97e3-52eadc46199b.jpg"
+                class="gallery-img"
+                alt="adalah"
+              />
+              <div class="gallery-caption">adalah</div>
+            </div>
+            <div class="gallery-card glass reveal-card">
+              <img
+                src="https://i.ibb.co.com/bgNtCcR4/quality-restoration-20260531191522401.jpg"
+                class="gallery-img"
+                alt="yang"
+              />
+              <div class="gallery-caption">yang</div>
+            </div>
+            <div
+              class="gallery-card glass reveal-card"
+              style="transition-delay: 0.2s"
+            >
+              <img
+                src="https://i.ibb.co.com/dHykwdS/quality-restoration-20260531191856368.jpg"
+                class="gallery-img"
+                alt="terindah"
+              />
+              <div class="gallery-caption">terindah</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="finale">
+        <div class="section-inner reveal-card">
+          <div style="font-size: 2.5rem; margin-bottom: 20px">
+            🌸 🌺 🌹 🌸 🌷
+          </div>
+          <p class="section-eyebrow">selamat ulang tahun, cintaku 🎂</p>
+          <h2 class="section-title">
+            Kamu Sangat Dicintai<br /><em>Lebih Dari yang Kamu Tahu</em>
+          </h2>
+          <p
+            style="
+              max-width: 600px;
+              margin: 0 auto;
+              line-height: 1.8;
+              color: rgba(255, 230, 235, 0.8);
+            "
+          >
+            Di hari yang indah dan sepenuhnya milikmu ini — aku ingin kamu tahu
+            bahwa mencintaimu adalah petualangan terhebat dalam hidupku. Setiap
+            tawa, setiap momen, setiap detak jantung. Ini semua untukmu, hari
+            ini dan hari-hari setelahnya. Selamat Ulang Tahun. 🌸
+          </p>
+          <div class="heart-pulse">💗</div>
+          <p
+            style="
+              font-family: var(--ff-script);
+              font-size: 1.4rem;
+              color: rgba(255, 182, 193, 0.85);
+            "
+          >
+            Dibuat dengan cinta tanpa batas, khusus untukmu 🎂🌸
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <p>🎂 dirangkai dengan cinta & kelopak bunga ulang tahun 🌸</p>
+      </footer>
+
+      <!-- FLOATING MUSIC PLAYER -->
+      <div id="music-player" class="glass">
+        <div style="display: flex; width: 100%">
+          <img
+            src="https://froyonion.sgp1.cdn.digitaloceanspaces.com/images/blogdetail/46ff35ad6515e0a3d0cc336e443c7b0f0560e9a8.jpg"
+            alt="Album Cover"
+            style="
+              width: 60px;
+              height: 60px;
+              border-radius: 8px;
+              margin-bottom: 0;
+              object-fit: cover;
+            "
+          />
+          <div style="margin-left: 15px; text-align: left; flex-grow: 1">
+            <div style="font-weight: 600; font-size: 0.9rem; color: white">
+              Semua Aku Dirayakan
+            </div>
+            <div style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7)">
+              Nadin Amizah
+            </div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="control-btn" id="btn-prev">⏮</button>
+          <button class="control-btn play-btn" id="btn-play">▶</button>
+          <button class="control-btn" id="btn-next">⏭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT: Logic Utama (Menulis ulang engine animasi) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const giftContainer = document.getElementById("gift-container");
+        const giftBox = document.getElementById("gift-box");
+        const giftLid = document.getElementById("gift-lid");
+        const introScene = document.getElementById("intro-scene");
+        const mainSite = document.getElementById("main-site");
+        const musicPlayerUI = document.getElementById("music-player");
+        const audioEl = document.getElementById("audio-source");
+        const btnPlay = document.getElementById("btn-play");
+
+        let isPlaying = false;
+        let giftOpened = false;
+
+        // 1. FUNGSI LEDAKAN BUNGA DARI KADO (Menggantikan Canvas Engine)
+        const explodeGift = () => {
+          for (let i = 0; i < 70; i++) {
+            const petal = document.createElement("div");
+            petal.classList.add("burst-petal");
+
+            // Trigonometri penyebaran melingkar 360 derajat
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 30 + Math.random() * 80;
+            const tx = Math.cos(angle) * velocity;
+            const ty = Math.sin(angle) * velocity;
+
+            petal.style.setProperty("--tx", `${tx}vw`);
+            petal.style.setProperty("--ty", `${ty}vh`);
+
+            // Acak warna kelopak bunga
+            const colors = [
+              "linear-gradient(135deg, #ffb6c1, #e8a0c0)",
+              "linear-gradient(135deg, #e8698a, #c0304a)",
+              "linear-gradient(135deg, #fce4ec, #f4a7bb)",
+            ];
+            petal.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 1200);
+          }
+        };
+
+        // 2. FUNGSI HUJAN KELOPAK BUNGA (Continuous)
+        const startPetalRain = () => {
+          const container = document.getElementById("falling-petals");
+          setInterval(() => {
+            const petal = document.createElement("div");
+            petal.classList.add("petal");
+
+            const size = Math.random() * 10 + 8;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${Math.random() * 100}vw`;
+
+            const duration = Math.random() * 5 + 7;
+            petal.style.animationDuration = `${duration}s`;
+
+            container.appendChild(petal);
+            setTimeout(() => petal.remove(), duration * 1000);
+          }, 400); // Kepadatan bunga jatuh
+        };
+
+        // 3. FUNGSI BUKA KADO
+        window.openGift = () => {
+          if (giftOpened) return; // Mencegah klik ganda
+          giftOpened = true;
+
+          // Animasi kado bergetar dan tutup terbang
+          giftBox.style.animation = "gift-shake 0.5s ease-in-out";
+          giftLid.style.animation =
+            "lid-fly-off 1s cubic-bezier(0.25, 1, 0.5, 1) forwards";
+
+          // Ledakan bunga
+          setTimeout(() => explodeGift(), 300);
+
+          // Transisi ke Halaman Utama
+          setTimeout(() => {
+            introScene.style.opacity = "0";
+            setTimeout(() => {
+              introScene.style.display = "none";
+              mainSite.classList.remove("hidden");
+              mainSite.classList.add("entering");
+              musicPlayerUI.classList.add("visible");
+
+              startPetalRain();
+              toggleAudio(); // Mainkan musik
+            }, 1500); // Waktu intro menghilang
+          }, 1200); // Tunggu animasi kado selesai
+        };
+
+        // 4. KONTROL AUDIO PLAYER
+        const toggleAudio = () => {
+          if (isPlaying) {
+            audioEl.pause();
+            btnPlay.innerHTML = "▶";
+            isPlaying = false;
+          } else {
+            audioEl
+              .play()
+              .then(() => {
+                btnPlay.innerHTML = "⏸";
+                isPlaying = true;
+              })
+              .catch((err) => {
+                console.warn(
+                  "Autoplay diblokir browser, butuh interaksi user tambahan.",
+                  err,
+                );
+              });
+          }
+        };
+
+        btnPlay.addEventListener("click", toggleAudio);
+        document.getElementById("btn-prev").addEventListener("click", () => {
+          audioEl.currentTime = 0;
+          if (!isPlaying) toggleAudio();
+        });
+        document.getElementById("btn-next").addEventListener("click", () => {
+          audioEl.currentTime += 10;
+        });
+
+        // 5. SCROLL REVEAL ANIMATION (Muncul saat di-scroll)
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target); // Animasi hanya 1x
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+
+        document
+          .querySelectorAll(".reveal-card")
+          .forEach((card) => observer.observe(card));
+      });
+    </script>
+  </body>
+</html>
