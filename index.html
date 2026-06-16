@@ -269,12 +269,20 @@
         transform: translateX(-50%);
         z-index: 5;
       }
+
       .gift-hint {
         color: rgba(255, 200, 220, 0.75);
         font-size: 0.85rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         animation: pulse-hint 2s infinite;
+        text-align: center;
+        line-height: 1.5;
+      }
+      #countdown-display {
+        color: var(--rose-light);
+        font-weight: 500;
+        letter-spacing: 2px;
       }
       @keyframes pulse-hint {
         0%,
@@ -629,6 +637,22 @@
           transform: translateX(5px) rotate(5deg);
         }
       }
+
+      @keyframes gift-deny {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-8px);
+        }
+        40%,
+        80% {
+          transform: translateX(8px);
+        }
+      }
+
       @keyframes lid-fly-off {
         0% {
           transform: translateY(0) rotateX(0) rotateZ(0);
@@ -731,11 +755,9 @@
     </style>
   </head>
   <body>
-    <!-- GLOBAL BACKGROUND -->
     <div id="global-bg-layer"></div>
     <div class="cinematic-vignette"></div>
 
-    <!-- AUDIO SOURCE -->
     <audio id="audio-source" loop>
       <source
         src="https://files.cvaultx.com/wp-content/uploads/music/2023/09/Nadin_Amizah_-_Semua_Aku_Dirayakan_CeeNaija.com_.mp3"
@@ -743,7 +765,6 @@
       />
     </audio>
 
-    <!-- INTRO SCENE (GIFT BOX) -->
     <div id="intro-scene">
       <div id="gift-wrapper">
         <div id="gift-container" onclick="openGift()">
@@ -760,7 +781,17 @@
               <div class="ribbon-v"></div>
             </div>
           </div>
-          <p class="gift-hint" style="margin-top: 40px">
+
+          <p
+            id="countdown-display"
+            class="gift-hint"
+            style="margin-top: 40px"
+          ></p>
+          <p
+            id="gift-hint"
+            class="gift-hint"
+            style="margin-top: 40px; display: none"
+          >
             🎂 ketuk di mana saja untuk membuka kadomu ✨
           </p>
         </div>
@@ -769,7 +800,6 @@
 
     <div id="falling-petals"></div>
 
-    <!-- MAIN WEBSITE CONTENT -->
     <div id="main-site">
       <section id="hero">
         <div class="section-inner">
@@ -1074,7 +1104,6 @@
             Potret Cantikmu<br /><em>yang Paling Kusuka</em>
           </h2>
           <div class="gallery-grid">
-            <!-- Ganti link gambar dengan milikmu sendiri -->
             <div class="gallery-card glass reveal-card">
               <img
                 src="https://i.ibb.co.com/Q7PTK2SN/27f8cbac-c748-4546-ad44-75d8f42c4445.jpg"
@@ -1156,7 +1185,6 @@
         <p>🎂 dirangkai dengan cinta & kelopak bunga ulang tahun 🌸</p>
       </footer>
 
-      <!-- FLOATING MUSIC PLAYER -->
       <div id="music-player" class="glass">
         <div style="display: flex; width: 100%">
           <img
@@ -1187,7 +1215,6 @@
       </div>
     </div>
 
-    <!-- JAVASCRIPT: Logic Utama (Menulis ulang engine animasi) -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const giftContainer = document.getElementById("gift-container");
@@ -1198,17 +1225,51 @@
         const musicPlayerUI = document.getElementById("music-player");
         const audioEl = document.getElementById("audio-source");
         const btnPlay = document.getElementById("btn-play");
+        const countdownDisplay = document.getElementById("countdown-display");
+        const giftHint = document.getElementById("gift-hint");
 
         let isPlaying = false;
         let giftOpened = false;
+        let isTimeUp = false;
 
-        // 1. FUNGSI LEDAKAN BUNGA DARI KADO (Menggantikan Canvas Engine)
+        // =========================================================
+        // ⏳ PENGATURAN WAKTU BUKA KADO (COUNTDOWN TIMER)
+        // =========================================================
+        // GANTI TANGGAL DAN JAM DI BAWAH INI SESUAI HARI ULANG TAHUNNYA
+        // Format: "YYYY-MM-DDTHH:MM:SS" (Tahun-Bulan-Tanggal T Jam:Menit:Detik)
+        const targetDate = new Date("2026-06-15T00:00:00").getTime();
+
+        const updateCountdown = setInterval(() => {
+          const now = new Date().getTime();
+          const distance = targetDate - now;
+
+          if (distance < 0) {
+            // Waktu sudah tiba
+            clearInterval(updateCountdown);
+            isTimeUp = true;
+            countdownDisplay.style.display = "none";
+            giftHint.style.display = "block";
+          } else {
+            // Waktu belum tiba, hitung sisanya
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(
+              (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+            );
+            const minutes = Math.floor(
+              (distance % (1000 * 60 * 60)) / (1000 * 60),
+            );
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownDisplay.innerHTML = `Sabar ya sayang, kado bisa dibuka dalam:<br/><span style="font-size: 1.5rem; display:block; margin-top:10px;">${days}h ${hours}j ${minutes}m ${seconds}d</span>`;
+          }
+        }, 1000);
+
+        // 1. FUNGSI LEDAKAN BUNGA DARI KADO
         const explodeGift = () => {
           for (let i = 0; i < 70; i++) {
             const petal = document.createElement("div");
             petal.classList.add("burst-petal");
 
-            // Trigonometri penyebaran melingkar 360 derajat
             const angle = Math.random() * Math.PI * 2;
             const velocity = 30 + Math.random() * 80;
             const tx = Math.cos(angle) * velocity;
@@ -1217,7 +1278,6 @@
             petal.style.setProperty("--tx", `${tx}vw`);
             petal.style.setProperty("--ty", `${ty}vh`);
 
-            // Acak warna kelopak bunga
             const colors = [
               "linear-gradient(135deg, #ffb6c1, #e8a0c0)",
               "linear-gradient(135deg, #e8698a, #c0304a)",
@@ -1231,7 +1291,7 @@
           }
         };
 
-        // 2. FUNGSI HUJAN KELOPAK BUNGA (Continuous)
+        // 2. FUNGSI HUJAN KELOPAK BUNGA
         const startPetalRain = () => {
           const container = document.getElementById("falling-petals");
           setInterval(() => {
@@ -1248,23 +1308,32 @@
 
             container.appendChild(petal);
             setTimeout(() => petal.remove(), duration * 1000);
-          }, 400); // Kepadatan bunga jatuh
+          }, 400);
         };
 
         // 3. FUNGSI BUKA KADO
         window.openGift = () => {
-          if (giftOpened) return; // Mencegah klik ganda
+          // Cek apakah waktu sudah tiba
+          if (!isTimeUp) {
+            // Animasi kado menolak dibuka karena belum waktunya
+            giftBox.style.animation = "none";
+            void giftBox.offsetWidth; // trigger reflow
+            giftBox.style.animation = "gift-deny 0.4s ease-in-out";
+            setTimeout(() => {
+              giftBox.style.animation = "gift-float-3d 5s ease-in-out infinite";
+            }, 400);
+            return;
+          }
+
+          if (giftOpened) return;
           giftOpened = true;
 
-          // Animasi kado bergetar dan tutup terbang
           giftBox.style.animation = "gift-shake 0.5s ease-in-out";
           giftLid.style.animation =
             "lid-fly-off 1s cubic-bezier(0.25, 1, 0.5, 1) forwards";
 
-          // Ledakan bunga
           setTimeout(() => explodeGift(), 300);
 
-          // Transisi ke Halaman Utama
           setTimeout(() => {
             introScene.style.opacity = "0";
             setTimeout(() => {
@@ -1274,9 +1343,9 @@
               musicPlayerUI.classList.add("visible");
 
               startPetalRain();
-              toggleAudio(); // Mainkan musik
-            }, 1500); // Waktu intro menghilang
-          }, 1200); // Tunggu animasi kado selesai
+              toggleAudio();
+            }, 1500);
+          }, 1200);
         };
 
         // 4. KONTROL AUDIO PLAYER
@@ -1310,13 +1379,13 @@
           audioEl.currentTime += 10;
         });
 
-        // 5. SCROLL REVEAL ANIMATION (Muncul saat di-scroll)
+        // 5. SCROLL REVEAL ANIMATION
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
-                observer.unobserve(entry.target); // Animasi hanya 1x
+                observer.unobserve(entry.target);
               }
             });
           },
